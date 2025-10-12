@@ -1,3 +1,39 @@
 body{
-    background-color: gray;
+    background-color: grey;
+    display: flex;
+    flex-direction: column;
+    
+  justify-content: center;
+  align-items: center;
 }
+div form{
+    display: flex;
+    flex-direction: row;
+    row-gap: 5px;
+}
+
+div form input,
+button {
+  background-color: transparent;
+  border: 1px solid black;
+  border-radius: 5px;
+
+}
+
+div form input::placeholder {
+  color: black;
+
+}
+
+table {
+  border: 1px black solid;
+}
+table tr td {
+    text-align: center;
+    border-right: 1px black solid;
+    border-bottom: 1px black solid;
+}
+table tr td:last-child {
+    border-right: none;
+}
+
