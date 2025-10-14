@@ -10,7 +10,9 @@
 
 29/08 resolver o erro q surgiu das mudanca no banco
 
-31/08 erro da linha 95 do billService é por causa do lazy achar uma forma de resolver
+31/08 erro da linha 95 do billService é por causa do lazy achar uma forma de resolver/ resolvi usando @NamedEntityGraph
+
+30/09 comecei a integrar a parte do cadastro de novos itens e do exclusao de itens nos menus 
 
 
 >= 13 = mesmo mes

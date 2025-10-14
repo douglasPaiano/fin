@@ -38,8 +38,6 @@ public class BillService {
     private VariableIncomeRepository variableIncomeRepository;
     @Autowired
     private UserRepository userRepository;
-    @Autowired
-    private VariableIncomeService teste;
 
 
     public Boolean verifyFiscalDate(UserModel user) {
@@ -74,7 +72,7 @@ public class BillService {
         if (currentDate.getDayOfMonth() >= 13) {
             date = currentDate.getMonthValue();
         } else if (currentDate.getDayOfMonth() < 13) {
-            date = (currentDate.getMonthValue() + 1);
+            date = (currentDate.getMonthValue() -1 );
         } else {
 
         }

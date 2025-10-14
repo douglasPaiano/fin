@@ -9,15 +9,28 @@
 </head>
 
 <body>
+    <div class="form">
+        <form th:action="@{/ReceitaVariavel/Cadastrar}" th:object="${variableIncome}" method="post">
+            <input type="number" name="valor" placeholder="valor">
+            <input type="text" name="descricao" placeholder="Descrição">
+            <input type="date" name="dataEntrada">
 
+            <Button type="submit"> Salvar</Button>
+        </form>
+    </div>
     <table>
-        <thead></thead>
+        <thead>
+            <td>Valor</td>
+            <td>Descrição</td>
+            <td>Data</td>
+            <td>Funções</td>
+        </thead>
         <tbody>
             <tr th:each="vi: ${variableIncome}">
-                <td th:text="${vi.idUsuario.nome}"></td>
                 <td th:text="${vi.valor}"></td>
                 <td th:text="${vi.descricao}"></td>
                 <td th:text="${vi.dataEntrada}"></td>
+                <td><a th:href="@{/ReceitaVariavel/Editar/{id}(id=${vi.id})}">Editar</a><button>Deletar</button></td>
             </tr>
 
         </tbody>
