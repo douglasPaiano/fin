@@ -226,9 +226,3 @@ Depois execute:
 ```powershell
 ./mvnw.cmd -version
 ```
-
-## Planejamento
-
-O planejamento da versão básica está em [teste/fluxo de trabalho.md](teste/fluxo%20de%20trabalho.md). As instruções detalhadas das três primeiras etapas estão em [teste/guia etapas 1.1 1.2 1.3.md](teste/guia%20etapas%201.1%201.2%201.3.md).
-
-O próximo objetivo técnico é tornar a execução reproduzível, retirar credenciais da configuração versionada e criar migrations para o banco antes de avançar nas regras financeiras.
