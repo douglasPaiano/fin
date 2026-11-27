@@ -1,6 +1,5 @@
 {
     "java.compile.nullAnalysis.mode": "disabled",
     "java.configuration.updateBuildConfiguration": "automatic",
-    "java.debug.settings.onBuildFailureProceed": true,
-    "CodeGPT.apiKey": "CodeGPT Plus Beta"
+    "java.debug.settings.onBuildFailureProceed": true
 }
