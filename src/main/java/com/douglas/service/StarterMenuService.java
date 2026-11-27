@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.servlet.ModelAndView;
@@ -15,7 +14,6 @@ import com.douglas.manager.user.DefaultUserManager;
 import com.douglas.model.BillModel;
 import com.douglas.model.DebitModel;
 import com.douglas.model.FixedExpensesModel;
-import com.douglas.model.UserModel;
 import com.douglas.model.VariableIncomeModel;
 import com.douglas.repository.DebitRepository;
 import com.douglas.repository.FixedExpensesRepository;
@@ -26,38 +24,45 @@ import com.douglas.utils.DateUtils;
 @Service
 public class StarterMenuService {
 
-    @Autowired
-    private VariableIncomeRepository variableIncomeRepository;
-    @Autowired
-    private DefaultUserManager defaultUserManager;
-    @Autowired
-    private InvoiceCycleRepository invoiceCycleRepository;
-    @Autowired
-    private FixedExpensesRepository fixedExpensesRepository;
-    @Autowired
-    private DebitRepository debitRepository;
+    private final VariableIncomeRepository variableIncomeRepository;
+    private final DefaultUserManager defaultUserManager;
+    private final InvoiceCycleRepository invoiceCycleRepository;
+    private final FixedExpensesRepository fixedExpensesRepository;
+    private final DebitRepository debitRepository;
+    private final BillService billService;
+    private final DateUtils dateUtils;
 
-    @Autowired
-    private BillService billService;
-    @Autowired
-    private DateUtils dateUtils;
-
-    StarterMenuService(BillService billService) {
+    StarterMenuService(BillService billService, VariableIncomeRepository variableIncomeRepository,
+            InvoiceCycleRepository invoiceCycleRepository, DefaultUserManager defaultUserManager,
+            FixedExpensesRepository fixedExpensesRepository, DebitRepository debitRepository, DateUtils dateUtils) {
         this.billService = billService;
+        this.variableIncomeRepository = variableIncomeRepository;
+        this.invoiceCycleRepository = invoiceCycleRepository;
+        this.defaultUserManager = defaultUserManager;
+        this.fixedExpensesRepository = fixedExpensesRepository;
+        this.debitRepository = debitRepository;
+        this.dateUtils = dateUtils;
     }
 
     public ModelAndView variableIncomeGetAll() {
         ModelMap model = new ModelMap();
 
         model.addAttribute("variableIncome",
-                variableIncomeRepository.FindAllById(defaultUserManager.getUserByUsername()));
-        model.addAttribute("loggedUser", defaultUserManager.getLoggedUsername());
+                variableIncomeRepository.findByUser_id(defaultUserManager.getLoggedUser()));
+        model.addAttribute("loggedUser", defaultUserManager.getLoggedUser().getName());
         return new ModelAndView("starterMenuView", model);
     }
 
     public Boolean verifyInvoiceCycleNotIsNull() {
 
-        return invoiceCycleRepository.cycleIsTrue(defaultUserManager.getUserByUsername());
+        if (invoiceCycleRepository.findByUser(defaultUserManager.getLoggedUser()).isEmpty()) {
+
+            return false;
+
+        } else {
+
+            return true;
+        }
 
     }
 
@@ -66,14 +71,14 @@ public class StarterMenuService {
         List<LocalDate> list = dateUtils.startEndDate();
 
         List<VariableIncomeModel> allVariableIncome = variableIncomeRepository
-                .FindAllById(invoiceCycleRepository.findOneByUserId(defaultUserManager.getUserByUsername()).getUser());
+                .findByUser(defaultUserManager.getLoggedUser());
 
         List<VariableIncomeModel> filterAllVariableIncome = allVariableIncome.stream()
-                .filter(dateRegister -> dateRegister.getDataEntrada().isAfter(list.get(0))
-                        && dateRegister.getDataEntrada().isBefore(list.get(1)))
+                .filter(dateRegister -> dateRegister.getRegistrationDate().isAfter(list.get(0))
+                        && dateRegister.getRegistrationDate().isBefore(list.get(1)))
                 .toList();
 
-        BigDecimal totalSum = filterAllVariableIncome.stream().map(VariableIncomeModel::getValor)
+        BigDecimal totalSum = filterAllVariableIncome.stream().map(VariableIncomeModel::getValue)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         return totalSum;
@@ -84,9 +89,9 @@ public class StarterMenuService {
         List<LocalDate> list = dateUtils.startEndDate();
 
         List<VariableIncomeModel> variableIncome = variableIncomeRepository
-                .FindAllById(defaultUserManager.getUserByUsername()).stream()
-                .filter(dateRegister -> dateRegister.getDataEntrada().isAfter(list.get(0))
-                        && dateRegister.getDataEntrada().isBefore(list.get(1)))
+                .findByUser(defaultUserManager.getLoggedUser()).stream()
+                .filter(dateRegister -> dateRegister.getRegistrationDate().isAfter(list.get(0))
+                        && dateRegister.getRegistrationDate().isBefore(list.get(1)))
                 .toList();
 
         List<VariableIncomeModel> lastFive = new ArrayList<>();
@@ -109,31 +114,21 @@ public class StarterMenuService {
     public List<FixedExpensesModel> fixesExpensesTopFiveExpenses() {
 
         List<FixedExpensesModel> topFive = fixedExpensesRepository
-                .FindAllByUserId(defaultUserManager.getUserByUsername());
+                .findByUser(defaultUserManager.getLoggedUser());
 
-        topFive.sort(Comparator.comparing(FixedExpensesModel::getValor).reversed());
+        topFive.sort(Comparator.comparing(FixedExpensesModel::getValue).reversed());
 
         return topFive;
     }
 
     public List<DebitModel> debitList() {
-        List<DebitModel> debitList = debitRepository.findAll();
 
-        return debitList;
+        return debitRepository.listAllDebitsForFiscalPeriod(defaultUserManager.getLoggedUserid(), dateUtils.startEndDate().get(0), dateUtils.startEndDate().get(1));
     }
 
     public BillModel fillBillPanel() {
 
-        UserModel userLogged = defaultUserManager.getUserByUsername();
-
-        if (billService.verifyFiscalDate(userLogged) == false) {
-
-            billService.saveBill(userLogged);
-            return billService.findCurrentBill(userLogged);
-        } else {
-            return billService.findCurrentBill(userLogged);
-        }
-
+        return billService.fillBillPanel();
     }
 
 }

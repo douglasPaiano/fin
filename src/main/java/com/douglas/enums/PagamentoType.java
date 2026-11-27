@@ -6,12 +6,12 @@ public enum PagamentoType implements BaseEnum<String> {
     CREDITO("C", "Crédito"),
     PARCELADO("P", "Parcelado");
 
-    private String id;
-    private String nome;
+    private final String id;
+    private final String nome;
 
     private PagamentoType(String id, String nome) {
-        setId(id);
-        setNome(nome);
+        this.id = id;
+        this.nome = nome;
     }
 
     @Override
@@ -19,16 +19,8 @@ public enum PagamentoType implements BaseEnum<String> {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
     public String getNome() {
         return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
     }
 
 }

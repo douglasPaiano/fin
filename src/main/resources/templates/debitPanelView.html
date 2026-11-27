@@ -10,66 +10,94 @@
 
 <body>
 
-    <form th:action="@{Debito/Cadastro}" th:object="${newDebit}" method="post">
+    <div th:insert="~{topMenu :: copy}" th:with="user=${loggedUser}"></div>
 
-        <label for="cicloSelect">Dia De Abertura:</label>
-        <select name="cicloSelect" th:field="*{ciclo}">
-            <option th:each="cycle: ${allUserCycle}" th:value="${cycle.id}" th:text="${cycle.openingDay}"></option>
-        </select>
+    <form th:action="@{/Debito/Cadastro}" th:object="${newDebit}" method="post">
 
-        <label for="buyType">Tipo De Compra:</label>
-        <select name="buyType" th:field="*{tipoCompra}">
-            <option th:each="buyType : ${buyType}" th:value="${buyType}" th:text="${buyType}"></option>
-        </select>
+        <div >
+            <input type="hidden" th:field="*{id}">
+            <span>
+                <label for="cicloSelect">Dia De Abertura:</label>
+                <select name="cicloSelect" th:field="*{id}">
+                    <option th:each="cycle: ${allUserCycle}" th:value="${cycle ?.id}" th:text="${cycle.openingDay}">
+                    </option>
+                </select>
+            </span>
 
-        <label for="paymentType">Tipo Pagamento:</label>
-        <select name="paymentType" th:field="*{tipoPagamento}">
-            <option th:each="paymentType : ${paymentType}" th:value="${paymentType}" th:text="${paymentType}"></option>
-        </select>
 
-        <label for="valor">Valor:</label>
-        <input name="valor" type="number" th:field="*{valor}">
+            <span>
+                <label for="buyType">Tipo De Compra:</label>
+                <select th:field="*{buyType}">
+                    <option th:each="bt : ${buyType}" th:value="${bt}" th:text="${bt}"></option>
+                </select>
+            </span>
 
-        <label for="nomeComprador">Nome Comprador:</label>
-        <input type="text" name="nomeComprador" th:field="*{nomeComprador}">
+            <span>
+                <label for="paymentType">Tipo Pagamento:</label>
+                <select name="paymentType" th:field="*{paymentType}">
+                    <option th:each="pt : ${paymentType}" th:value="${pt}" th:text="${pt}"></option>
+                </select>
+            </span>
 
-        <label for="numeroParcelas">Número de Parcelas:</label>
-        <input type="number" th:field="*{numeroParcelas}">
+        </div>
 
-        <label for="valorParcelas">Valor Das Parcelas:</label>
-        <input type="number" name="valorParcelas" th:field="*{valorParcelas}">
+        <div >
 
-        <label for="juros">Juros:</label>
-        <input type="number" name="juros" th:field="*{juros}">
+            <span>
+                <label for="valor">Valor:</label>
+                <input name="valor" type="number" th:field="*{value}">
+            </span>
 
-        <label for="valorJuros">Valor Juros:</label>
-        <input type="number" name="valorJuros" th:field="*{valorJuros}">
+            <span>
+                <label for="nomeComprador">Nome Comprador:</label>
+                <input type="text" name="nomeComprador" th:field="*{buyerName}">
+            </span>
 
-        <label for="localCompra">Local de Compra</label>
-        <input type="text" name="localCompra" th:field="*{localCompra}">
+            <span>
+                <label for="numeroParcelas">Número de Parcelas:</label>
+                <input type="number" th:field="*{installmentNumber}">
+            </span>
 
-        <label for="dataCompra">Data de Compra</label>
-        <input type="date" name="dataCompra" th:field="*{dataCompra}">
 
-        <label for="dataPagamento">Data De Pagamento</label>
-        <input type="date" name="dataPagamento" th:field="*{dataPagamento}">
+
+        </div>
+
+        <div >
+
+            <span>
+                <label for="localCompra">Local de Compra</label>
+                <input type="text" name="localCompra" th:field="*{buyLocation}">
+            </span>
+
+            <span>
+                <label for="dataCompra">Data de Compra</label>
+                <input type="date" name="dataCompra" th:field="*{buyDate}">
+            </span>
+
+        </div>
 
         <button type="submit"> Salvar </button>
     </form>
 
     <table>
+        <thead>
+            <td>Valor</td>
+            <td>Compra</td>
+            <td>Comprador</td>
+            <td>Pagamento</td>
+            <td>Parcelas</td>
+            <td>Local</td>
+            <td>Função</td>
+        </thead>
         <tbody>
             <tr th:each="db : ${debit}">
-                <td th:text="${db.valor}"></td>
-                <td th:text="${db.tipoCompra}"></td>
-                <td th:text="${db.nomeComprador}"></td>
-                <td th:text="${db.tipoPagamento}"></td>
-                <td th:text="${db.numeroParcelas}"></td>
-                <td th:text="${db.valorParcelas}"></td>
-                <td th:text="${db.juros}"></td>
-                <td th:text="${db.valorJuros}"></td>
-                <td th:text="${db.localCompra}"></td>
-                <td th:text="${db.dataPagamento}"></td>
+                <td th:text="${db.value}"></td>
+                <td th:text="${db.buyType}"></td>
+                <td th:text="${db.buyerName}"></td>
+                <td th:text="${db.paymentType}"></td>
+                <td th:text="${db.installmentNumber}"></td>
+                <td th:text="${db.buyLocation}"></td>
+                <td><a th:href="@{/Debito/Deletar/{id}(id=${db.id})}">Apagar</a><a th:href="@{/Debito/Editar/{id}(id=${db.id})}">editar</a></td>
             </tr>
         </tbody>
     </table>

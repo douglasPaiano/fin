@@ -1,6 +1,5 @@
 package com.douglas.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,14 +12,17 @@ import com.douglas.service.BillService;
 @RequestMapping("Bills")
 public class billsPanelController {
     
-    @Autowired
-    private BillService billService;
+    private final BillService billService;
+
+    billsPanelController(BillService billService) {
+        this.billService = billService;
+    }
 
     @GetMapping("")
     public ModelAndView loadAllbill() {
         ModelAndView model = new ModelAndView("billsPanelView");
         
-        model.addObject("bills", billService.findAllBillsByUserId());
+        model.addObject("bills", billService.fillBillPanel());
 
         return model;
     }

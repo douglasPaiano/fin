@@ -1,6 +1,5 @@
 package com.douglas.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,8 +14,11 @@ import com.douglas.service.StarterMenuService;
 @RequestMapping("Inicio")
 public class StarterMenuController {
 
-    @Autowired
-    private StarterMenuService starterMenuService;
+    private final StarterMenuService starterMenuService;
+
+    StarterMenuController(StarterMenuService starterMenuService) {
+        this.starterMenuService = starterMenuService;
+    }
 
     @GetMapping("")
     public String carrega() {

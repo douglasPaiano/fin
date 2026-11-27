@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import com.douglas.enums.EnumDefinitions;
-import com.douglas.enums.EstadoType;
+import com.douglas.enums.StateType;
 import com.douglas.enums.TipoGastoType;
 
 import jakarta.persistence.Column;
@@ -23,27 +23,27 @@ import jakarta.persistence.Table;
 public class FixedExpensesModel {
 
     private Integer id;
-    private UserModel usuario;
-    private TipoGastoType tipoGasto;
-    private EstadoType estado;
-    private BigDecimal valor;
+    private UserModel user;
+    private TipoGastoType expenseType;
+    private StateType stateType;
+    private BigDecimal value;
     private String local;
-    private LocalDate dataInicial;
-    private LocalDate dataFinal;
+    private LocalDate startDate;
+    private LocalDate endDate;
 
     public FixedExpensesModel() {
     }
 
-    public FixedExpensesModel(Integer id, UserModel usuario, TipoGastoType tipoGasto, EstadoType estado,
-            BigDecimal valor, String local, LocalDate dataInicial, LocalDate dataFinal) {
+    public FixedExpensesModel(Integer id, UserModel user, TipoGastoType expenseType, StateType stateType,
+            BigDecimal value, String local, LocalDate startDate, LocalDate endDate) {
         this.id = id;
-        this.usuario = usuario;
-        this.tipoGasto = tipoGasto;
-        this.estado = estado;
-        this.valor = valor;
+        this.user = user;
+        this.expenseType = expenseType;
+        this.stateType = stateType;
+        this.value = value;
         this.local = local;
-        this.dataInicial = dataInicial;
-        this.dataFinal = dataFinal;
+        this.startDate = startDate;
+        this.endDate = endDate;
     }
 
     @Id
@@ -56,46 +56,46 @@ public class FixedExpensesModel {
         this.id = id;
     }
 
-    @JoinColumn(name = "usuario", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
-    public UserModel getUsuario() {
-        return usuario;
+    @JoinColumn(name = "usuario", referencedColumnName = "id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    public UserModel getUser() {
+        return user;
     }
 
-    public void setUsuario(UserModel usuario) {
-        this.usuario = usuario;
+    public void setUser(UserModel user) {
+        this.user = user;
     }
 
-    @Column(name = "tipo_gasto")
+    @Column(name = "tipo_gasto", nullable = false, length = 1)
     @Convert(converter = EnumDefinitions.TipoGastoConverter.class)
-    public TipoGastoType getTipoGasto() {
-        return tipoGasto;
+    public TipoGastoType getExpenseType() {
+        return expenseType;
     }
 
-    public void setTipoGasto(TipoGastoType tipoGasto) {
-        this.tipoGasto = tipoGasto;
+    public void setExpenseType(TipoGastoType expenseType) {
+        this.expenseType = expenseType;
     }
 
-    @Column(name = "ativo")
+    @Column(name = "ativo", nullable = false, length = 1)
     @Convert(converter = EnumDefinitions.EstadoCoverter.class)
-    public EstadoType getEstado() {
-        return estado;
+    public StateType getStateType() {
+        return stateType;
     }
 
-    public void setEstado(EstadoType estado) {
-        this.estado = estado;
+    public void setStateType(StateType stateType) {
+        this.stateType = stateType;
     }
 
-    @Column(name = "valor")
-    public BigDecimal getValor() {
-        return valor;
+    @Column(name = "valor", nullable = false, precision = 15, scale = 2)
+    public BigDecimal getValue() {
+        return value;
     }
 
-    public void setValor(BigDecimal valor) {
-        this.valor = valor;
+    public void setValue(BigDecimal value) {
+        this.value = value;
     }
 
-    @Column(name = "local")
+    @Column(name = "local", nullable = false, length = 50)
     public String getLocal() {
         return local;
     }
@@ -104,22 +104,22 @@ public class FixedExpensesModel {
         this.local = local;
     }
 
-    @Column(name = "data_inicial")
-    public LocalDate getDataInicial() {
-        return dataInicial;
+    @Column(name = "data_inicial", nullable = false)
+    public LocalDate getStartDate() {
+        return startDate;
     }
 
-    public void setDataInicial(LocalDate dataInicial) {
-        this.dataInicial = dataInicial;
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
     }
 
     @Column(name = "data_final")
-    public LocalDate getDataFinal() {
-        return dataFinal;
+    public LocalDate getEndDate() {
+        return endDate;
     }
 
-    public void setDataFinal(LocalDate dataFinal) {
-        this.dataFinal = dataFinal;
+    public void setEndDate(LocalDate endDate) {
+        this.endDate = endDate;
     }
 
 }

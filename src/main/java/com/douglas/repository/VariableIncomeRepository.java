@@ -1,28 +1,43 @@
 package com.douglas.repository;
 
-
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import com.douglas.model.BillModel;
 import com.douglas.model.UserModel;
 import com.douglas.model.VariableIncomeModel;
 
-@Repository
-public class VariableIncomeRepository extends BaseJPA<VariableIncomeModel,String> {
+public interface VariableIncomeRepository extends JpaRepository<VariableIncomeModel, Integer> {
 
-    public VariableIncomeRepository() {
-        super(VariableIncomeModel.class);
-    }
+    List<VariableIncomeModel> findByUser_id(UserModel user);
 
+    List<VariableIncomeModel> findByUser(UserModel user);
 
-    public List<VariableIncomeModel> FindAllById(UserModel user){
+    @Query("""
+                SELECT COALESCE(SUM(f.value), 0)
+                FROM VariableIncomeModel f
+                WHERE f.user.id = :userId
+                AND f.registrationDate  BETWEEN :startDate AND :endDate
+            """)
+    BigDecimal sumValueByUserIdAndFiscalPeriod(
+            @Param("userId") Integer userId,
+            @Param("startDate") LocalDate starDate,
+            @Param("endDate") LocalDate enDate);
 
-        List<VariableIncomeModel> allVariableIncome = findAll();
+    @Query("""
+                SELECT f
+                FROM VariableIncomeModel f
+                WHERE f.user.id = :userId
+                AND f.registrationDate BETWEEN :startDate AND :endDate
+            """)
+    List<BillModel> findVariableIncomeFiscalDate(
+            @Param("userId") Integer userId,
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate);
 
-        List<VariableIncomeModel> filteredAllVariableIncome = allVariableIncome.stream().filter(x -> x.getIdUsuario().getId().equals(user.getId())).collect(Collectors.toList());
-
-        return filteredAllVariableIncome;
-    }
 }

@@ -1,121 +1,92 @@
 package com.douglas.service;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.douglas.enums.ActiveType;
 import com.douglas.enums.CompraType;
 import com.douglas.enums.MesFiscalType;
+import com.douglas.enums.StateType;
 import com.douglas.manager.user.DefaultUserManager;
 import com.douglas.model.BillModel;
-import com.douglas.model.DebitModel;
-import com.douglas.model.FixedExpensesModel;
 import com.douglas.model.UserModel;
-import com.douglas.model.VariableIncomeModel;
 import com.douglas.repository.BillRepository;
 import com.douglas.repository.DebitRepository;
 import com.douglas.repository.FixedExpensesRepository;
-import com.douglas.repository.UserRepository;
+import com.douglas.repository.FixedIncomeRepository;
+import com.douglas.repository.InvoiceCycleRepository;
 import com.douglas.repository.VariableIncomeRepository;
 import com.douglas.utils.DateUtils;
 
 @Service
 public class BillService {
 
-    @Autowired
-    private DefaultUserManager defaultUserManager;
-    @Autowired
-    private BillRepository billRepository;
-    @Autowired
-    private FixedExpensesRepository fixedExpensesRepository;
-    @Autowired
-    private DebitRepository debitRepository;
-    @Autowired
-    private VariableIncomeRepository variableIncomeRepository;
-    @Autowired
-    private UserRepository userRepository;
+    private final FixedExpensesRepository fixedExpensesRepository;
+    private final FixedIncomeRepository fixedIncomeRepository;
+    private final VariableIncomeRepository variableIncomeRepository;
+    private final DefaultUserManager defaultUserManager;
+    private final BillRepository billRepository;
+    private final DateUtils dateUtils;
+    private final DebitRepository debitRepository;
+    private final InvoiceCycleRepository invoiceCycleRepository;
 
-
-    public Boolean verifyFiscalDate(UserModel user) {
-
-        List<BillModel> allBillsForUserId = billRepository.findAllByUserId(user);
-
-        if (allBillsForUserId.size() != 0) {
-            return true;
-        } else {
-            return false;
-
-        }
+    public BillService(DefaultUserManager defaultUserManager, BillRepository billRepository, DateUtils dateUtils,
+            VariableIncomeRepository variableIncomeRepository, DebitRepository debitRepository, FixedIncomeRepository fixedIncomeRepository, FixedExpensesRepository fixedExpensesRepository, InvoiceCycleRepository invoiceCycleRepository) {
+        this.defaultUserManager = defaultUserManager;
+        this.billRepository = billRepository;
+        this.dateUtils = dateUtils;
+        this.variableIncomeRepository = variableIncomeRepository;
+        this.debitRepository = debitRepository;
+        this.fixedIncomeRepository = fixedIncomeRepository;
+        this.fixedExpensesRepository = fixedExpensesRepository;
+        this.invoiceCycleRepository = invoiceCycleRepository;
     }
 
-    public void saveBill(UserModel user) {
+    
+
+    public BillModel fillBillPanel() {
+
+        verifyBillIsNotNull(defaultUserManager.getLoggedUser());
+
+        List<Integer> fiscalDate = dateUtils.fiscalDate();
+        List<LocalDate> fiscalPeriod = dateUtils.startEndDate();
+        Integer userLogged = defaultUserManager.getLoggedUserid();
+
+        BillModel bill = billRepository.findByFiscalDate(userLogged,
+                MesFiscalType.fromId(fiscalDate.get(0)), fiscalDate.get(1));
+
+        bill.setVariableIncome(variableIncomeRepository.sumValueByUserIdAndFiscalPeriod(
+                userLogged, fiscalPeriod.get(0), fiscalPeriod.get(1)));
+        bill.setVariableExpense(debitRepository.sumOwnExpenseForFiscalPeriod(userLogged,CompraType.PROPRIA, fiscalPeriod.get(0),
+                fiscalPeriod.get(1)));
+        bill.setThirdPartyExpense(debitRepository.sumOwnExpenseForFiscalPeriod(userLogged,CompraType.TERCEIROS, fiscalPeriod.get(0),
+                fiscalPeriod.get(1)));
+        bill.setFixedIncome(fixedIncomeRepository.sumFixedIncomeForUserAndActiveType(userLogged, ActiveType.Y));
+        bill.setFixedExpense(fixedExpensesRepository.sumValueByUserIdAndStateType(userLogged, StateType.SIM));
+
+        return bill;
+    }
+
+    public void saveBill() {
         BillModel bill = new BillModel();
-        bill.setUsuario(user);
-        bill.setMesFiscal(MesFiscalType.fromId(String.valueOf(findCurrentDate())));
-        ///////////////////////////////////
-        // adicionar o id do ciclo no bill//
-        ///////////////////////////////////
+        bill.setUser(defaultUserManager.getLoggedUser());
+        bill.setCycle(invoiceCycleRepository.findByUser_Id(defaultUserManager.getLoggedUserid()).getFirst());
+        bill.setFiscalMonth(dateUtils.currentFiscalMonth());
+        bill.setFiscalYear(dateUtils.currentFiscalYear());
 
         billRepository.save(bill);
 
     }
 
-    public Integer findCurrentDate() {
-        LocalDate currentDate = DateUtils.currentDate();
+    public void verifyBillIsNotNull(UserModel user){
 
-        Integer date = null;
-
-        if (currentDate.getDayOfMonth() >= 13) {
-            date = currentDate.getMonthValue();
-        } else if (currentDate.getDayOfMonth() < 13) {
-            date = (currentDate.getMonthValue() -1 );
-        } else {
-
+        if (billRepository.findByFiscalDate(user.getId(),MesFiscalType.fromId(dateUtils.fiscalDate().get(0)), dateUtils.fiscalDate().get(1)) == null) {
+                saveBill();
         }
-        return date;
-    }
 
-    public BillModel findCurrentBill(UserModel user) {
-
-
-        Optional<BillModel> currentBill = billRepository.findAllByUserId(user).stream()
-                .filter(x -> x.getMesFiscal().getId().equals(String.valueOf(findCurrentDate()))).findFirst();
-
-        currentBill.get().setGastoFixo(fixedExpensesRepository.findAll().stream().map(FixedExpensesModel::getValor)
-                .reduce(BigDecimal.ZERO, BigDecimal::add));
-        currentBill.get()
-                .setGastoProprio(debitRepository.findAll().stream()
-                        .filter(debit -> debit.getTipoCompra().getNome().equals(CompraType.PROPRIA.getNome()))
-                        .map(DebitModel::getValor).reduce(BigDecimal.ZERO, BigDecimal::add));
-        currentBill.get()
-                .setGastoTerceiros(debitRepository.findAll().stream()
-                        .filter(debit -> debit.getTipoCompra().getNome().equals(CompraType.TERCEIROS.getNome()))
-                        .map(DebitModel::getValor).reduce(BigDecimal.ZERO, BigDecimal::add));
-        currentBill.get().setGastoVariavel(
-                debitRepository.findAll().stream().map(DebitModel::getValor).reduce(BigDecimal.ZERO, BigDecimal::add));
-        currentBill.get().setGastoTotal(currentBill.get().getGastoFixo().add(currentBill.get().getGastoVariavel()));
-
-        currentBill.get().setReceitaFixa(
-                userRepository.FindByUsername(defaultUserManager.getLoggedUsername()).getFixedIncome().getIncome());
-        currentBill.get().setReceitaVariavel(variableIncomeRepository.findAll().stream()
-                .map(VariableIncomeModel::getValor).reduce(BigDecimal.ZERO, BigDecimal::add));
-        currentBill.get()
-                .setReceitaTotalMes(userRepository.userWithFixedIncome(user).getFixedIncome().getIncome().add(currentBill.get().getReceitaVariavel()));
-
-
-        billRepository.save(currentBill.get());
-        return currentBill.get();
-    }
-
-    public List<BillModel> findAllBillsByUserId(){
-
-        List<BillModel> allBills = billRepository.findAllByUserId(defaultUserManager.getUserByUsername());
-
-        return allBills;
+        
     }
 
 }

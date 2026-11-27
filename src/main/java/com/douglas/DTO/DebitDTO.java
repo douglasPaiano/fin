@@ -1,132 +1,98 @@
 package com.douglas.DTO;
 
 import java.math.BigDecimal;
-import java.util.Date;
+import java.time.LocalDate;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
 import com.douglas.enums.CompraType;
 import com.douglas.enums.PagamentoType;
-import com.douglas.model.UserModel;
 
 public class DebitDTO {
 
-    private Integer ciclo;
-    private UserModel usuario;
-    private BigDecimal valor;
-    private CompraType tipoCompra;
-    private String nomeComprador;
-    private PagamentoType tipoPagamento;
-    private Integer numeroParcelas;
-    private BigDecimal valorParcelas;
-    private BigDecimal juros;
-    private BigDecimal valorJuros;
-    private String localCompra;
+    private Integer id;
+    private Integer user;
+    private BigDecimal value;
+    private CompraType buyType;
+    private String buyerName;
+    private PagamentoType paymentType;
+    private Integer installmentNumber;
+    private String buyLocation;
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private Date dataCompra;
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private Date dataPagamento;
+    private LocalDate buyDate;
 
-    public Integer getCiclo() {
-        return ciclo;
-    }
+    
 
-    public void setCiclo(Integer ciclo) {
-        this.ciclo = ciclo;
+    public Integer getUser() {
+        return user;
     }
 
-    public UserModel getUsuario() {
-        return usuario;
+    public void setUser(Integer user) {
+        this.user = user;
     }
 
-    public void setUsuario(UserModel usuario) {
-        this.usuario = usuario;
+    public BigDecimal getValue() {
+        return value;
     }
 
-    public BigDecimal getValor() {
-        return valor;
+    public void setValue(BigDecimal value) {
+        this.value = value;
     }
 
-    public void setValor(BigDecimal valor) {
-        this.valor = valor;
+    public CompraType getBuyType() {
+        return buyType;
     }
 
-    public CompraType getTipoCompra() {
-        return tipoCompra;
+    public void setBuyType(CompraType buyType) {
+        this.buyType = buyType;
     }
 
-    public void setTipoCompra(CompraType tipoCompra) {
-        this.tipoCompra = tipoCompra;
+    public String getBuyerName() {
+        return buyerName;
     }
 
-    public String getNomeComprador() {
-        return nomeComprador;
+    public void setBuyerName(String buyerName) {
+        this.buyerName = buyerName;
     }
 
-    public void setNomeComprador(String nomeComprador) {
-        this.nomeComprador = nomeComprador;
+    public PagamentoType getPaymentType() {
+        return paymentType;
     }
 
-    public PagamentoType getTipoPagamento() {
-        return tipoPagamento;
+    public void setPaymentType(PagamentoType paymentType) {
+        this.paymentType = paymentType;
     }
 
-    public void setTipoPagamento(PagamentoType tipoPagamento) {
-        this.tipoPagamento = tipoPagamento;
+    public Integer getInstallmentNumber() {
+        return installmentNumber;
     }
 
-    public Integer getNumeroParcelas() {
-        return numeroParcelas;
+    public void setInstallmentNumber(Integer installmentNumber) {
+        this.installmentNumber = installmentNumber;
     }
 
-    public void setNumeroParcelas(Integer numeroParcelas) {
-        this.numeroParcelas = numeroParcelas;
+    public String getBuyLocation() {
+        return buyLocation;
     }
 
-    public BigDecimal getValorParcelas() {
-        return valorParcelas;
+    public void setBuyLocation(String buyLocation) {
+        this.buyLocation = buyLocation;
     }
 
-    public void setValorParcelas(BigDecimal valorParcelas) {
-        this.valorParcelas = valorParcelas;
+    public LocalDate getBuyDate() {
+        return buyDate;
     }
 
-    public BigDecimal getJuros() {
-        return juros;
+    public void setBuyDate(LocalDate buyDate) {
+        this.buyDate = buyDate;
     }
 
-    public void setJuros(BigDecimal juros) {
-        this.juros = juros;
+    public Integer getId() {
+        return id;
     }
 
-    public BigDecimal getValorJuros() {
-        return valorJuros;
-    }
-
-    public void setValorJuros(BigDecimal valorJuros) {
-        this.valorJuros = valorJuros;
-    }
-
-    public String getLocalCompra() {
-        return localCompra;
-    }
-
-    public void setLocalCompra(String localCompra) {
-        this.localCompra = localCompra;
-    }
-
-    public Date getDataCompra() {
-        return dataCompra;
-    }
-
-    public void setDataCompra(Date dataCompra) {
-        this.dataCompra = dataCompra;
-    }
-    public Date getDataPagamento() {
-        return dataPagamento;
-    }
-    public void setDataPagamento(Date dataPagamento) {
-        this.dataPagamento = dataPagamento;
+    public void setId(Integer id) {
+        this.id = id;
     }
 
 }

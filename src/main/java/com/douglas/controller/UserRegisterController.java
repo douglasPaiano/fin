@@ -1,14 +1,14 @@
 package com.douglas.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.douglas.DTO.UserDTO;
 import com.douglas.model.UserModel;
 import com.douglas.service.CadastroService;
 
@@ -17,8 +17,11 @@ import com.douglas.service.CadastroService;
 @RequestMapping("cadastro")
 public class UserRegisterController {
 
-    @Autowired
-    private CadastroService cadastroService;
+    private final CadastroService cadastroService;
+
+    UserRegisterController(CadastroService cadastroService) {
+        this.cadastroService = cadastroService;
+    }
     
     @GetMapping("")
     public ModelAndView carregaPaginaCadastro() {
@@ -29,7 +32,7 @@ public class UserRegisterController {
     
 
     @PostMapping("/cadastrar")
-    public ModelAndView cadastrarUsuario(@RequestParam(name = "confirmaSenha") String confirmaSenha,@RequestParam(name = "senha") String senha, @Validated UserModel usuario) {
+    public ModelAndView cadastrarUsuario(@RequestParam(name = "confirmaSenha") String confirmaSenha,@RequestParam(name = "senha") String senha, @ModelAttribute UserDTO usuario) {
        
         ModelAndView model = cadastroService.inserirUsuario(usuario, senha, confirmaSenha);
        

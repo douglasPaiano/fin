@@ -1,6 +1,5 @@
 package com.douglas.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,12 +17,15 @@ import com.douglas.service.UserProfileService;
 @RequestMapping("Perfil")
 public class UserProfileController {
 
-    @Autowired
-    InvoiceCycleRepository invoiceCycleRepository;
-    @Autowired
-    DefaultUserManager defaultUserManager;
-    @Autowired
-    UserProfileService userProfileService;
+    final InvoiceCycleRepository invoiceCycleRepository;
+    final DefaultUserManager defaultUserManager;
+    final UserProfileService userProfileService;
+
+    UserProfileController(InvoiceCycleRepository invoiceCycleRepository, DefaultUserManager defaultUserManager, UserProfileService userProfileService) {
+        this.invoiceCycleRepository = invoiceCycleRepository;
+        this.defaultUserManager = defaultUserManager;
+        this.userProfileService = userProfileService;
+    }
 
     @GetMapping("")
     public ModelAndView loadUserProfileView() {

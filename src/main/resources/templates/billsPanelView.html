@@ -10,34 +10,44 @@
 </head>
 
 <body>
+    <div th:insert="~{topMenu :: copy}" th:with="user=${loggedUser}"></div>
+
     <table>
         <thead>
             <tr>
                 <td>Nome</td>
                 <td>Periodo</td>
                 <td>Gasto Fixo</td>
-                <td>Gasto Proprio</td>
+                <!---
+ <td>Gasto Total</td>
+ <td>Receita Total Mes</td>
+ <td>Gasto Proprio</td>
+                -->
+
                 <td>Gasto Terceiros</td>
                 <td>Gasto Variavel</td>
-                <td>Gasto Total</td>
+
                 <td>Receita Fixa</td>
                 <td>Receita Variavel</td>
-                <td>Receita Total Mes</td>
+
                 <td>Função</td>
             </tr>
         </thead>
         <tbody>
             <tr th:each="bl : ${bills}">
-                <td th:text="${bl.usuario.nome}"></td>
-                <td th:text="${bl.mesFiscal.nome}"></td>
-                <td th:text="${bl.gastoFixo}"></td>
-                <td th:text="${bl.gastoProprio}"></td>
-                <td th:text="${bl.gastoTerceiros}"></td>
-                <td th:text="${bl.gastoVariavel}"></td>
-                <td th:text="${bl.gastoTotal}"></td>
-                <td th:text="${bl.receitaFixa}"></td>
-                <td th:text="${bl.receitaVariavel}"></td>
-                <td th:text="${bl.receitaTotalMes}"></td>
+                <td th:text="${bl.user.name}"></td>
+                <td th:text="${bl.fiscalMonth.name}"></td>
+                <td th:text="${bl.FixedExpense}"></td>
+                <!--<td th:text="${bl.ownExpense}"></td>
+                    <td th:text="${bl.totalSpent}"></td>
+                    <td th:text="${bl.totalIncomeMonth}"></td>
+                -->
+                <td th:text="${bl.thirdPartyExpense}"></td>
+                <td th:text="${bl.variableExpense}"></td>
+
+                <td th:text="${bl.fixedIncome}"></td>
+                <td th:text="${bl.variableIncome}"></td>
+
                 <td><button>Detalhar</button></td>
             </tr>
         </tbody>

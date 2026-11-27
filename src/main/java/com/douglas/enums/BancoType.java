@@ -6,12 +6,12 @@ public enum BancoType implements BaseEnum<String> {
     BB("2","Banco do Brasil"),
     SICREDI("3","Sicredi");
 
-    private String id;
-    private String nome;
+    private final String id;
+    private final String nome;
 
     BancoType(String id, String nome) {
-        setId(id);
-        setNome(nome);
+        this.id = id;
+        this.nome = nome;
     }
     
     @Override
@@ -19,15 +19,8 @@ public enum BancoType implements BaseEnum<String> {
         return id;
     }
 
-    public void setId(String id) {
-        this.id = id;
-    }
-
     public String getNome() {
         return nome;
     }
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
 }

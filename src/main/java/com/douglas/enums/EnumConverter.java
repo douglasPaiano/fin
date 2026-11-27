@@ -4,11 +4,11 @@ import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
 
 @Converter
-public class EnumConverter<T extends Enum<T> & BaseEnum<E>, E> implements AttributeConverter<T,E>{
+public class EnumConverter<T extends Enum<T> & BaseEnum<E>, E> implements AttributeConverter<T, E> {
 
     private final Class<T> type;
 
-    public EnumConverter(Class<T> type){
+    public EnumConverter(Class<T> type) {
         this.type = type;
     }
 
@@ -19,6 +19,10 @@ public class EnumConverter<T extends Enum<T> & BaseEnum<E>, E> implements Attrib
 
     @Override
     public T convertToEntityAttribute(E dbData) {
+        if (dbData == null) {
+            return null;
+        }
+
         T[] enums = type.getEnumConstants();
 
         for (T t : enums) {
@@ -26,8 +30,7 @@ public class EnumConverter<T extends Enum<T> & BaseEnum<E>, E> implements Attrib
                 return t;
             }
         }
-        throw new UnsupportedOperationException();
+        throw new IllegalArgumentException(
+                "Valor '" + dbData + "' inválido para o enum " + type.getSimpleName());
     }
-
-
 }

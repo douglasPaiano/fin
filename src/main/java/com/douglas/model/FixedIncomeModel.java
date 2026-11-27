@@ -3,8 +3,8 @@ package com.douglas.model;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import com.douglas.enums.ActiveType;
 import com.douglas.enums.EnumDefinitions;
-import com.douglas.enums.EstadoType;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
@@ -23,7 +23,7 @@ public class FixedIncomeModel {
 
     private Integer id;
     private UserModel user;
-    private EstadoType active;
+    private ActiveType active;
     private LocalDate startDate;
     private LocalDate endDate;
     private BigDecimal income;
@@ -31,7 +31,7 @@ public class FixedIncomeModel {
     public FixedIncomeModel() {
     }
 
-    public FixedIncomeModel(Integer id, UserModel user, EstadoType active, LocalDate startDate, LocalDate endDate,
+    public FixedIncomeModel(Integer id, UserModel user, ActiveType active, LocalDate startDate, LocalDate endDate,
             BigDecimal income) {
         this.id = id;
         this.user = user;
@@ -51,8 +51,8 @@ public class FixedIncomeModel {
         this.id = id;
     }
 
-    @JoinColumn(name = "user", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user", referencedColumnName = "id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     public UserModel getUser() {
         return user;
     }
@@ -61,13 +61,13 @@ public class FixedIncomeModel {
         this.user = user;
     }
 
-    @Column(name = "ativo")
-    @Convert(converter = EnumDefinitions.EstadoCoverter.class)
-    public EstadoType getActive() {
+    @Column(name = "ativo", nullable = false, length = 1)
+    @Convert(converter = EnumDefinitions.ActiveTypeConverter.class)
+    public ActiveType getActive() {
         return active;
     }
 
-    public void setActive(EstadoType active) {
+    public void setActive(ActiveType active) {
         this.active = active;
     }
 
@@ -88,7 +88,8 @@ public class FixedIncomeModel {
     public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
     }
-    @Column(name = "receita_fixa")
+
+    @Column(name = "receita_fixa", nullable = false, precision = 15, scale = 2)
     public BigDecimal getIncome() {
         return income;
     }
@@ -96,7 +97,5 @@ public class FixedIncomeModel {
     public void setIncome(BigDecimal income) {
         this.income = income;
     }
-
-    
 
 }

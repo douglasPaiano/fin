@@ -1,9 +1,7 @@
 package com.douglas.model;
 
 import java.math.BigDecimal;
-import java.util.Date;
-
-import org.springframework.format.annotation.DateTimeFormat;
+import java.time.LocalDate;
 
 import com.douglas.enums.CompraType;
 import com.douglas.enums.EnumDefinitions;
@@ -19,45 +17,35 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 
 @Entity
 @Table(name = "debitos")
 public class DebitModel {
 
     private Integer Id;
-    private InvoiceCycleModel ciclo;
-    private UserModel usuario;
-    private BigDecimal valor;
-    private CompraType tipoCompra;
-    private String nomeComprador;
-    private PagamentoType tipoPagamento;
-    private Integer numeroParcelas;
-    private BigDecimal valorParcelas;
-    private BigDecimal juros;
-    private BigDecimal valorJuros;
-    private String localCompra;
-    private Date dataCompra;
-    private Date dataPagamento;
+    private InvoiceCycleModel cycle;
+    private UserModel user;
+    private BigDecimal value;
+    private CompraType buyType;
+    private String buyerName;
+    private PagamentoType paymentType;
+    private Integer installmentNumber;
+    private String buyLocation;
+    private LocalDate buyDate;
 
-    public DebitModel(Integer id, InvoiceCycleModel ciclo, UserModel usuario, BigDecimal valor, CompraType tipoCompra,
-            String nomeComprador, PagamentoType tipoPagamento, Integer numeroParcelas, BigDecimal valorParcelas,
-            BigDecimal juros, BigDecimal valorJuros, String localCompra, Date dataCompra, Date dataPagamento) {
+    public DebitModel(Integer id, InvoiceCycleModel cycle, UserModel user, BigDecimal value, CompraType buyType,
+            String buyerName, PagamentoType paymentType, Integer installmentNumber, String buyLocation,
+            LocalDate buyDate) {
         Id = id;
-        this.ciclo = ciclo;
-        this.usuario = usuario;
-        this.valor = valor;
-        this.tipoCompra = tipoCompra;
-        this.nomeComprador = nomeComprador;
-        this.tipoPagamento = tipoPagamento;
-        this.numeroParcelas = numeroParcelas;
-        this.valorParcelas = valorParcelas;
-        this.juros = juros;
-        this.valorJuros = valorJuros;
-        this.localCompra = localCompra;
-        this.dataCompra = dataCompra;
-        this.dataPagamento = dataPagamento;
+        this.cycle = cycle;
+        this.user = user;
+        this.value = value;
+        this.buyType = buyType;
+        this.buyerName = buyerName;
+        this.paymentType = paymentType;
+        this.installmentNumber = installmentNumber;
+        this.buyLocation = buyLocation;
+        this.buyDate = buyDate;
     }
 
     public DebitModel() {
@@ -78,129 +66,89 @@ public class DebitModel {
         Id = id;
     }
 
-    @JoinColumn(name = "id_ciclo", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
-    public InvoiceCycleModel getCiclo() {
-        return ciclo;
+    @JoinColumn(name = "id_ciclo", referencedColumnName = "id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    public InvoiceCycleModel getCycle() {
+        return cycle;
     }
 
-    public void setCiclo(InvoiceCycleModel ciclo) {
-        this.ciclo = ciclo;
+    public void setCycle(InvoiceCycleModel cycle) {
+        this.cycle = cycle;
     }
 
-    @JoinColumn(name = "id_usuario", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
-    public UserModel getUsuario() {
-        return usuario;
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    public UserModel getUser() {
+        return user;
     }
 
-    public void setUsuario(UserModel usuario) {
-        this.usuario = usuario;
+    public void setUser(UserModel user) {
+        this.user = user;
     }
 
-    @Column(name = "valor")
-    public BigDecimal getValor() {
-        return valor;
+    @Column(name = "valor", nullable = false, precision = 15, scale = 2)
+    public BigDecimal getValue() {
+        return value;
     }
 
-    public void setValor(BigDecimal valor) {
-        this.valor = valor;
+    public void setValue(BigDecimal value) {
+        this.value = value;
     }
 
-    @Column(name = "tipo_compra")
+    @Column(name = "tipo_compra", nullable = false, length = 1)
     @Convert(converter = EnumDefinitions.CompraConverter.class)
-    public CompraType getTipoCompra() {
-        return tipoCompra;
+    public CompraType getBuyType() {
+        return buyType;
     }
 
-    public void setTipoCompra(CompraType tipoCompra) {
-        this.tipoCompra = tipoCompra;
+    public void setBuyType(CompraType buyType) {
+        this.buyType = buyType;
     }
 
-    @Column(name = "nome_comprador")
-    public String getNomeComprador() {
-        return nomeComprador;
+    @Column(name = "nome_comprador", nullable = false, length = 50)
+    public String getBuyerName() {
+        return buyerName;
     }
 
-    public void setNomeComprador(String nomeComprador) {
-        this.nomeComprador = nomeComprador;
+    public void setBuyerName(String buyerName) {
+        this.buyerName = buyerName;
     }
 
-    @Column(name = "tipo_pagamento")
+    @Column(name = "tipo_pagamento", nullable = false, length = 1)
     @Convert(converter = EnumDefinitions.PagamentoConverter.class)
-    public PagamentoType getTipoPagamento() {
-        return tipoPagamento;
+    public PagamentoType getPaymentType() {
+        return paymentType;
     }
 
-    public void setTipoPagamento(PagamentoType tipoPagamento) {
-        this.tipoPagamento = tipoPagamento;
+    public void setPaymentType(PagamentoType paymentType) {
+        this.paymentType = paymentType;
     }
 
     @Column(name = "numero_parcelas")
-    public Integer getNumeroParcelas() {
-        return numeroParcelas;
+    public Integer getInstallmentNumber() {
+        return installmentNumber;
     }
 
-    public void setNumeroParcelas(Integer numeroParcelas) {
-        this.numeroParcelas = numeroParcelas;
+    public void setInstallmentNumber(Integer installmentNumber) {
+        this.installmentNumber = installmentNumber;
     }
 
-    @Column(name = "valor_parcela")
-    public BigDecimal getValorParcelas() {
-        return valorParcelas;
+    @Column(name = "local_compra", nullable = false, length = 100)
+    public String getBuyLocation() {
+        return buyLocation;
     }
 
-    public void setValorParcelas(BigDecimal valorParcelas) {
-        this.valorParcelas = valorParcelas;
+    public void setBuyLocation(String buyLocation) {
+        this.buyLocation = buyLocation;
     }
 
-    @Column(name = "juros")
-    public BigDecimal getJuros() {
-        return juros;
+    @Column(name = "data_compra", nullable = false)
+    public LocalDate getBuyDate() {
+        return buyDate;
     }
 
-    public void setJuros(BigDecimal juros) {
-        this.juros = juros;
-    }
-
-    @Column(name = "valor_juros")
-    public BigDecimal getValorJuros() {
-        return valorJuros;
-    }
-
-    public void setValorJuros(BigDecimal valorJuros) {
-        this.valorJuros = valorJuros;
-    }
-
-    @Column(name = "local_compra")
-    public String getLocalCompra() {
-        return localCompra;
-    }
-
-    public void setLocalCompra(String localCompra) {
-        this.localCompra = localCompra;
-    }
-
-    @Column(name = "data_compra")
-    @DateTimeFormat(pattern = "yyy-MM-dd")
-    @Temporal(TemporalType.TIMESTAMP)
-    public Date getDataCompra() {
-        return dataCompra;
-    }
-
-    public void setDataCompra(Date dataCompra) {
-        this.dataCompra = dataCompra;
-    }
-
-    @Column(name = "data_pagamento")
-    @DateTimeFormat(pattern = "yyy-MM-dd")
-    @Temporal(TemporalType.DATE)
-    public Date getDataPagamento() {
-        return dataPagamento;
-    }
-
-    public void setDataPagamento(Date dataPagamento) {
-        this.dataPagamento = dataPagamento;
+    public void setBuyDate(LocalDate buyDate) {
+        this.buyDate = buyDate;
     }
 
 }

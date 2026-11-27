@@ -17,3 +17,37 @@
 
 >= 13 = mesmo mes
 < 13 = mes passado
+
+
+4/11 arrumar o cadastro ja que troquei o fixedIncome
+
+3/12 falta resovler a duplicacao ao salvar, o pq do campo data n preencher e o apagar.
+
+4/12 arrumei as pendencias do dia 3 e agr falta ajustar o editar e o apagar em todos os modulos 
+
+19/01 depois dos problemas que surgiram serem resolvido falta fazer o que estava no dia 4/12
+
+20/02 alterar TODOS os repositorys para o padrao de JpaRepo e tbm alterar o nome de todos os campos nos Models
+
+07/05 falta alterar os nomes nos htmls para o padrao em ingles
+
+24/04 resolver bug de Abrir 2 menus iguas na barra gasto/gasto/registro, terminar o menu gasto fixo, adicionar opcao de criar um novo tipo de gasto na tela
+e por linhas na tabela
+
+25/04 resolver bug de Abrir 2 menus iguas na barra gasto/gasto/registro, terminar o menu gasto fixo, adicionar opcao de criar um novo tipo de gasto na tela
+e por linhas na tabela ++ o erro de n puxar o tipo de consumo
+
+11/5  continuar o restante
+
+3/06 falta arrumar o html da tabela debit
+
+
+resolver o problema de nao salvar user e o estado do item
+
+17/08 arrumar o erro da data no bill
+
+arrumar toda a logica do bill > ta tudo errado tem q refazer dnv
+
+a principio arrumei o bill agora falta verificar o que esta sendo exibido e ver como vai fazer a parte dos calculos dos campos deletado
+
+ta dando erro com o formato das datas na hora de carregar o pagina e resovlero erro que o fixed expenses ta com o Type errado no active

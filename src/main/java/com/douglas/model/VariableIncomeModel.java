@@ -12,29 +12,27 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
 
 @Entity
 @Table(name = "receitas_variaveis")
 public class VariableIncomeModel {
 
     private Integer id;
-    private UserModel idUsuario;
-    private BigDecimal valor;
-    private String descricao;
-    private LocalDate dataEntrada;
+    private UserModel user;
+    private BigDecimal value;
+    private String description;
+    private LocalDate registrationDate;
 
     public VariableIncomeModel() {
     }
 
-    public VariableIncomeModel(Integer id, UserModel idUsuario, BigDecimal valor, String descricao,
-            LocalDate dataEntrada) {
+    public VariableIncomeModel(Integer id, UserModel user, BigDecimal value, String description,
+            LocalDate registrationDate) {
         this.id = id;
-        this.idUsuario = idUsuario;
-        this.valor = valor;
-        this.descricao = descricao;
-        this.dataEntrada = dataEntrada;
+        this.user = user;
+        this.value = value;
+        this.description = description;
+        this.registrationDate = registrationDate;
     }
 
     @Id
@@ -47,42 +45,41 @@ public class VariableIncomeModel {
         this.id = id;
     }
 
-    @JoinColumn(name = "id_usuario", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
-    public UserModel getIdUsuario() {
-        return idUsuario;
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY,optional = false)
+    public UserModel getUser() {
+        return user;
     }
 
-    public void setIdUsuario(UserModel idUsuario) {
-        this.idUsuario = idUsuario;
+    public void setUser(UserModel user) {
+        this.user = user;
     }
 
-    @Column(name = "valor")
-    public BigDecimal getValor() {
-        return valor;
+    @Column(name = "valor", nullable = false,precision = 15,scale = 2)
+    public BigDecimal getValue() {
+        return value;
     }
 
-    public void setValor(BigDecimal valor) {
-        this.valor = valor;
+    public void setValue(BigDecimal value) {
+        this.value = value;
     }
 
-    @Column(name = "descricao")
-    public String getDescricao() {
-        return descricao;
+    @Column(name = "descricao", nullable = false,length = 254)
+    public String getDescription() {
+        return description;
     }
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
-    @Column(name = "data_entrada")
-    @Temporal(TemporalType.DATE)
-    public LocalDate getDataEntrada() {
-        return dataEntrada;
+    @Column(name = "data_entrada", nullable = false)
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
     }
 
-    public void setDataEntrada(LocalDate dataEntrada) {
-        this.dataEntrada = dataEntrada;
+    public void setRegistrationDate(LocalDate registrationDate) {
+        this.registrationDate = registrationDate;
     }
 
 }

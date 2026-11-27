@@ -11,9 +11,9 @@
 <body>
     <div class="form">
         <form th:action="@{/ReceitaVariavel/Cadastrar}" th:object="${variableIncome}" method="post">
-            <input type="number" name="valor" placeholder="valor">
-            <input type="text" name="descricao" placeholder="Descrição">
-            <input type="date" name="dataEntrada">
+            <input type="number" th:field="*{value}" placeholder="valor">
+            <input type="text" th:field="*{description}" placeholder="Descrição">
+            <input type="date" th:field="*{registrationDate}">
 
             <Button type="submit"> Salvar</Button>
         </form>

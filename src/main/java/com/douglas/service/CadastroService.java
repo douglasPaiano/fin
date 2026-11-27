@@ -1,6 +1,7 @@
 package com.douglas.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import java.time.LocalDate;
+
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -9,35 +10,63 @@ import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.ModelAndView;
 
+import com.douglas.DTO.UserDTO;
+import com.douglas.enums.ActiveType;
+import com.douglas.model.FixedIncomeModel;
 import com.douglas.model.UserModel;
 import com.douglas.repository.UserRepository;
-import com.douglas.utils.DateUtils;
+
+import jakarta.transaction.Transactional;
 
 @Service
 public class CadastroService {
 
-    @Autowired
-    private UserRepository usuarioRepository;
+    private final UserRepository usuarioRepository;
 
-    @Autowired
-    private UserDetailsManager userDetailsManager;
+    private final UserDetailsManager userDetailsManager;
 
-    public ModelAndView inserirUsuario(UserModel usuario, String senha, String confirmaSenha) {
+    private final PasswordEncoder passwordEncoder;
 
-        if (usuario.getId() == null) {
-            usuario.setDataCadastro(DateUtils.currentDate());
-        }
+    CadastroService(UserRepository usuarioRepository, UserDetailsManager userDetailsManager, PasswordEncoder passwordEncoder) {
+        this.usuarioRepository = usuarioRepository;
+        this.userDetailsManager = userDetailsManager;
+        this.passwordEncoder = passwordEncoder;
+    }
 
-        UserDetails user = User.builder().username(usuario.getUsuario()).password(passwordEncoder().encode(senha))
-                .roles("USER").build();
-        {
+    @Transactional
+    public ModelAndView inserirUsuario(UserDTO usuarioDTO, String senha, String confirmaSenha) {
 
-            userDetailsManager.createUser(user);
-            usuarioRepository.save(usuario);
+        String encodePassword = passwordEncoder.encode(senha); // aqui precisa ser feito uma alteracao para a senha ser verificada
+                                                               
 
-            return new ModelAndView("redirect:/cadastro");
-        }
+        UserDetails newUser = User.builder()
+                .username(usuarioDTO.getName())
+                .password(encodePassword)
+                .roles("USER")
+                .build();
 
+        userDetailsManager.createUser(newUser);
+
+        UserModel user = new UserModel();
+
+        user.setName(usuarioDTO.getName());
+        user.setRgCpfCnpj(usuarioDTO.getRgCpfCnpj());
+        user.setUser(usuarioDTO.getUser());
+        user.setRegistrationDate(LocalDate.now());
+        user.setDeactivationDate(LocalDate.now());
+        user.setEmail(usuarioDTO.getEmail());
+
+        FixedIncomeModel fixedIncome = new FixedIncomeModel();
+        fixedIncome.setIncome(usuarioDTO.getFixedIncome());
+        fixedIncome.setStartDate(LocalDate.now());
+        fixedIncome.setActive(ActiveType.Y);
+
+        user.getFixedIncome().add(fixedIncome);
+        fixedIncome.setUser(user);
+
+        usuarioRepository.save(user);
+
+        return new ModelAndView("redirect:/home");
     }
 
     public PasswordEncoder passwordEncoder() {

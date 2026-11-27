@@ -1,3 +1,86 @@
-body{
+body {
     background-color: gray;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 2vw;
+}
+
+body form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 50%;
+    row-gap: .1vw;
+}
+
+body form div {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+body form label,
+input,
+select {
+
+    display: inline;
+}
+
+body form div span label{
+    display: inline-block;
+    width: 7vw;
+}
+
+body form select {
+    all: unset;
+    appearance: none;
+    height: 1vw;
+    width: 5vw;
+    background-color: transparent;
+    padding: 1;
+    border: 1px solid black;
+    border-radius: 5px;
+    outline: none;
+
+}
+
+body form input {
+    background-color: transparent;
+    border: 1px solid black;
+    border-radius: 5px;
+    width: 5vw;
+    height: 1vw;
+    padding: 0;
+}
+
+body form button{
+    background-color: transparent;
+    border: 1px solid black;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+body table{
+    border-collapse: collapse;
+}
+
+body table thead td{
+    padding: .5vw;
+}
+
+body table tbody tr td, thead td{
+   border: 1px solid black;
+    border-right: none;
+}
+
+body table tbody tr td:last-child,thead td:last-child{
+    border-right: 1px solid black;
+}
+
+body table tbody tr td a{
+    color: black;
+    text-transform: uppercase;
+    padding: .1vw;
+    text-decoration: none;
 }

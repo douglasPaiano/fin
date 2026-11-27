@@ -26,23 +26,23 @@
 
                 </div>
                 <div class="middle-info">
-                    <p th:text="'Total do periodo ' + ${periodSum}"></p>
+                    
                     <table>
                         <thead>
                         </thead>
                         <tbody>
                             <tr th:each="vi : ${variableIncome}">
-                                <td th:text="${vi.idUsuario.nome}"></td>
-                                <td th:text="${vi.valor}"></td>
-                                <td th:text="${vi.descricao}"></td>
-                                <td th:text="${vi.dataEntrada}"></td>
+                                <td th:text="${vi.user?.name}"></td>
+                                <td th:text="${vi?.value}"></td>
+                                <td th:text="${vi?.description}"></td>
+                                <td th:text="${vi?.registrationDate}"></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <div class="bottom-info">
-                    <a th:href="@{ReceitaVariavel/Lista}" th:text="'Exibir Todas'"></a>
-                    <a th:href="@{ReceitaVariavel/Cadastro}" th:text="'Nova'"></a>
+                    <a th:href="@{ReceitaVariavel/Lista}" th:text="'Expandir Menu'"></a>
+                    <p th:text="'Total do periodo ' + ${periodSum}"></p>
                 </div>
             </section>
 
@@ -54,10 +54,10 @@
                     <table>
                         <tbody>
                             <tr th:each="fe : ${fixedExpenses}">
-                                <td th:text="${fe.estado}"></td>
-                                <td th:text="${fe.local}"></td>
-                                <td th:text="${fe.tipoGasto}"></td>
-                                <td th:text="${fe.valor}"></td>
+                                <td th:text="${fe?.stateType}"></td>
+                                <td th:text="${fe?.local}"></td>
+                                <td th:text="${fe?.expenseType}"></td>
+                                <td th:text="${fe?.value}"></td>
                             </tr>
                         </tbody>
                     </table>
@@ -78,11 +78,11 @@
                     <table>
                         <tbody>
                             <tr th:each="db : ${debit}">
-                                <td th:text="${db.valor}"></td>
-                                <td th:text="${db.tipoCompra}"></td>
-                                <td th:text="${db.tipoPagamento}"></td>
-                                <td th:text="${db.localCompra}"></td>
-                                <td th:text="${db.dataCompra}"></td>
+                                <td th:text="${db?.value}"></td>
+                                <td th:text="${db?.buyType}"></td>
+                                <td th:text="${db?.paymentType}"></td>
+                                <td th:text="${db?.buyLocation}"></td>
+                                <td th:text="${db?.buyDate}"></td>
                             </tr>
                         </tbody>
                     </table>
@@ -93,7 +93,7 @@
             </section>
             <section class="info-display">
                 <div class="top-info">
-
+                    <Label>Conta</Label>
                 </div>
                 <div class="middle-info">
                     <table>
@@ -101,20 +101,16 @@
                             <tr th:each="bl : ${bill}" class="teste">
                                 <td>
                                     <div class="title">
-                                        <span th:text="${bl.usuario.nome}"></span>
-                                        <span th:text="${bl.mesFiscal.nome}"></span>
+                                        <span th:text="${bl.user?.name}"></span>
+                                        <span th:text="${bl.fiscalMonth?.name}"></span>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="">
-                                        <span th:text="${bl.gastoFixo}"></span>
-                                        <span th:text="${bl.gastoProprio}"></span>
-                                        <span th:text="${bl.gastoTerceiros}"></span>
-                                        <span th:text="${bl.gastoVariavel}"></span>
-                                        <span th:text="${bl.gastoTotal}"></span>
-                                        <span th:text="${bl.receitaFixa}"></span>
-                                        <span th:text="${bl.receitaVariavel}"></span>
-                                        <span th:text="${bl.receitaTotalMes}"></span>
+                                        <span th:text="${bl?.fixedExpense}"></span>
+                                        <span th:text="${bl?.variableExpense}"></span>
+                                        <span th:text="${bl?.fixedIncome}"></span>
+                                        <span th:text="${bl?.variableIncome}"></span>
                                     </div>
                                 </td>
 

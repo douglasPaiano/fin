@@ -1,25 +1,28 @@
 package com.douglas.repository;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
-import org.springframework.stereotype.Repository;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
+import com.douglas.enums.MesFiscalType;
 import com.douglas.model.BillModel;
-import com.douglas.model.UserModel;
 
-@Repository
-public class BillRepository extends BaseJPA<BillModel, Integer> {
+public interface BillRepository extends JpaRepository<BillModel, Integer> {
 
-    public BillRepository() {
-        super(BillModel.class);
-    }
+    List<BillModel> findByUser_id(Integer userId);
 
-    public List<BillModel> findAllByUserId(UserModel user) {
-        List<BillModel> bills = findAll().stream()
-                .filter(billFilter -> billFilter.getUsuario().getId().equals(user.getId()))
-                .collect(Collectors.toList());
-        return bills;
-    }
+    @Query("""
+                SELECT f
+                FROM BillModel f
+                WHERE f.user.id = :userId
+                AND f.fiscalMonth = :fiscalMonth
+                AND f.fiscalYear = :fiscalYear
+            """)
+    BillModel findByFiscalDate(
+            @Param("userId") Integer userId,
+            @Param("fiscalMonth") MesFiscalType fiscalMonth,
+            @Param("fiscalYear") Integer fiscalYear);
 
 }

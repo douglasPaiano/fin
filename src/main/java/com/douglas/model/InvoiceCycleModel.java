@@ -34,17 +34,17 @@ public class InvoiceCycleModel {
         this.id = id;
     }
 
-    @JoinColumn(name = "id_usuario", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", referencedColumnName = "id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY,optional = false)
     public UserModel getUser() {
         return user;
     }
 
-    public void setUser(UserModel idUsuario) {
-        this.user = idUsuario;
+    public void setUser(UserModel user) {
+        this.user = user;
     }
 
-    @Column(name = "dia_abertura")
+    @Column(name = "dia_abertura", nullable = false)
     public Integer getOpeningDay() {
         return openingDay;
     }
@@ -53,7 +53,7 @@ public class InvoiceCycleModel {
         this.openingDay = openingDay;
     }
 
-    @Column(name = "dia_vencimento")
+    @Column(name = "dia_vencimento", nullable = false)
     public Integer getDueDate() {
         return dueDate;
     }
@@ -62,7 +62,7 @@ public class InvoiceCycleModel {
         this.dueDate = dueDate;
     }
 
-    @Column(name = "banco")
+    @Column(name = "banco", nullable = false,length = 1)
     @Convert(converter = EnumDefinitions.BancoConverter.class)
     public BancoType getBank() {
         return bank;
@@ -72,9 +72,5 @@ public class InvoiceCycleModel {
         this.bank = bank;
     }
 
-    public InvoiceCycleModel orElse(Object object) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'orElse'");
-    }
 
 }

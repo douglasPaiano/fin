@@ -21,38 +21,33 @@ import jakarta.persistence.Table;
 public class BillModel {
 
     private Integer id;
-    private InvoiceCycleModel ciclo;
-    private UserModel usuario;
-    private BigDecimal receitaTotalMes;
-    private BigDecimal receitaFixa;
-    private BigDecimal receitaVariavel;
-    private BigDecimal gastoTotal;
-    private BigDecimal gastoProprio;
-    private BigDecimal gastoTerceiros;
-    private BigDecimal gastoFixo;
-    private BigDecimal gastoVariavel;
-    private MesFiscalType mesFiscal;
-    private Integer anoFiscal;
+    private InvoiceCycleModel cycle;
+    private UserModel user;
+    private BigDecimal fixedIncome;
+    private BigDecimal variableIncome;
+    private BigDecimal thirdPartyExpense;
+    private BigDecimal fixedExpense;
+    private BigDecimal variableExpense;
+    private MesFiscalType fiscalMonth;
+    private Integer fiscalYear;
 
     public BillModel() {
     }
 
-    public BillModel(Integer id, InvoiceCycleModel idCiclo, UserModel usuario, BigDecimal receitaTotalMes,
-            BigDecimal receitaFixa, BigDecimal receitaVariavel, BigDecimal gastoTotal, BigDecimal gastoProprio,
-            BigDecimal gastoTerceiros, BigDecimal gastoFixo, BigDecimal gastoVariavel, MesFiscalType mesFiscal, Integer anoFiscal) {
+    public BillModel(Integer id, InvoiceCycleModel cycle, UserModel user,
+            BigDecimal fixedIncome, BigDecimal variableIncome,
+            BigDecimal thirdPartyExpense, BigDecimal fixedExpense, BigDecimal variableExpense,
+            MesFiscalType fiscalMonth, Integer fiscalYear) {
         this.id = id;
-        this.ciclo = idCiclo;
-        this.usuario = usuario;
-        this.receitaTotalMes = receitaTotalMes;
-        this.receitaFixa = receitaFixa;
-        this.receitaVariavel = receitaVariavel;
-        this.gastoTotal = gastoTotal;
-        this.gastoProprio = gastoProprio;
-        this.gastoTerceiros = gastoTerceiros;
-        this.gastoFixo = gastoFixo;
-        this.gastoVariavel = gastoVariavel;
-        this.mesFiscal = mesFiscal;
-        this.anoFiscal = anoFiscal;
+        this.cycle = cycle;
+        this.user = user;
+        this.fixedIncome = fixedIncome;
+        this.variableIncome = variableIncome;
+        this.thirdPartyExpense = thirdPartyExpense;
+        this.fixedExpense = fixedExpense;
+        this.variableExpense = variableExpense;
+        this.fiscalMonth = fiscalMonth;
+        this.fiscalYear = fiscalYear;
     }
 
     @Id
@@ -65,114 +60,88 @@ public class BillModel {
         this.id = id;
     }
 
-    @JoinColumn(name = "ciclo", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
-    public InvoiceCycleModel getCiclo() {
-        return ciclo;
+    @JoinColumn(name = "ciclo", referencedColumnName = "id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    public InvoiceCycleModel getCycle() {
+        return cycle;
     }
 
-    public void setCiclo(InvoiceCycleModel idCiclo) {
-        this.ciclo = idCiclo;
+    public void setCycle(InvoiceCycleModel cycle) {
+        this.cycle = cycle;
     }
 
-    @JoinColumn(name = "usuario", referencedColumnName = "id")
-    @ManyToOne(fetch = FetchType.LAZY)
-    public UserModel getUsuario() {
-        return usuario;
+    @JoinColumn(name = "usuario", referencedColumnName = "id", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    public UserModel getUser() {
+        return user;
     }
 
-    public void setUsuario(UserModel usuario) {
-        this.usuario = usuario;
+    public void setUser(UserModel user) {
+        this.user = user;
     }
 
-    @Column(name = "receita_total_mes")
-    public BigDecimal getReceitaTotalMes() {
-        return receitaTotalMes;
+    @Column(name = "receita_fixa", precision = 15, scale = 2)
+    public BigDecimal getFixedIncome() {
+        return fixedIncome;
     }
 
-    public void setReceitaTotalMes(BigDecimal receitaTotalMes) {
-        this.receitaTotalMes = receitaTotalMes;
+    public void setFixedIncome(BigDecimal fixedIncome) {
+        this.fixedIncome = fixedIncome;
     }
 
-    @Column(name = "receita_fixa")
-    public BigDecimal getReceitaFixa() {
-        return receitaFixa;
+    @Column(name = "receita_variavel", precision = 15, scale = 2)
+    public BigDecimal getVariableIncome() {
+        return variableIncome;
     }
 
-    public void setReceitaFixa(BigDecimal receitaFixa) {
-        this.receitaFixa = receitaFixa;
+    public void setVariableIncome(BigDecimal variableIncome) {
+        this.variableIncome = variableIncome;
     }
 
-    @Column(name = "receita_variavel")
-    public BigDecimal getReceitaVariavel() {
-        return receitaVariavel;
+    @Column(name = "gasto_terceiros", precision = 15, scale = 2)
+    public BigDecimal getThirdPartyExpense() {
+        return thirdPartyExpense;
     }
 
-    public void setReceitaVariavel(BigDecimal receitaVariavel) {
-        this.receitaVariavel = receitaVariavel;
+    public void setThirdPartyExpense(BigDecimal thirdPartyExpense) {
+        this.thirdPartyExpense = thirdPartyExpense;
     }
 
-    @Column(name = "gasto_total")
-    public BigDecimal getGastoTotal() {
-        return gastoTotal;
+    @Column(name = "gasto_fixo", precision = 15, scale = 2)
+    public BigDecimal getFixedExpense() {
+        return fixedExpense;
     }
 
-    public void setGastoTotal(BigDecimal gastoTotal) {
-        this.gastoTotal = gastoTotal;
+    public void setFixedExpense(BigDecimal fixedExpense) {
+        this.fixedExpense = fixedExpense;
     }
 
-    @Column(name = "gasto_proprio")
-    public BigDecimal getGastoProprio() {
-        return gastoProprio;
+    @Column(name = "gasto_variavel", precision = 15, scale = 2)
+    public BigDecimal getVariableExpense() {
+        return variableExpense;
     }
 
-    public void setGastoProprio(BigDecimal gastoProprio) {
-        this.gastoProprio = gastoProprio;
+    public void setVariableExpense(BigDecimal variableExpense) {
+        this.variableExpense = variableExpense;
     }
 
-    @Column(name = "gasto_terceiros")
-    public BigDecimal getGastoTerceiros() {
-        return gastoTerceiros;
-    }
-
-    public void setGastoTerceiros(BigDecimal gastoTerceiros) {
-        this.gastoTerceiros = gastoTerceiros;
-    }
-
-    @Column(name = "gasto_fixo")
-    public BigDecimal getGastoFixo() {
-        return gastoFixo;
-    }
-
-    public void setGastoFixo(BigDecimal gastoFixo) {
-        this.gastoFixo = gastoFixo;
-    }
-
-    @Column(name = "gasto_variavel")
-    public BigDecimal getGastoVariavel() {
-        return gastoVariavel;
-    }
-
-    public void setGastoVariavel(BigDecimal gastoVariavel) {
-        this.gastoVariavel = gastoVariavel;
-    }
-    
+    @Column(name = "mes_fiscal", nullable = false, length = 2)
     @Convert(converter = EnumDefinitions.MesFiscalConverter.class)
-    public MesFiscalType getMesFiscal() {
-        return mesFiscal;
+    public MesFiscalType getFiscalMonth() {
+        return fiscalMonth;
     }
 
-    public void setMesFiscal(MesFiscalType mesFiscal) {
-        this.mesFiscal = mesFiscal;
+    public void setFiscalMonth(MesFiscalType fiscalMonth) {
+        this.fiscalMonth = fiscalMonth;
     }
 
-    public Integer getAnoFiscal() {
-        return anoFiscal;
+    @Column(name = "ano_fiscal", nullable = false)
+    public Integer getFiscalYear() {
+        return fiscalYear;
     }
 
-    public void setAnoFiscal(Integer anoFiscal) {
-        this.anoFiscal = anoFiscal;
+    public void setFiscalYear(Integer fiscalYear) {
+        this.fiscalYear = fiscalYear;
     }
 
-    
 }

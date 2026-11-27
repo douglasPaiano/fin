@@ -1,27 +1,30 @@
 package com.douglas.manager.user;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
 import com.douglas.model.UserModel;
 import com.douglas.repository.UserRepository;
 
 @Component
-public class DefaultUserManager implements UserManager {
+public class DefaultUserManager {
 
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
 
-    @Override
-    public String getLoggedUsername() {
-        
-        return userRepository.getLoggedUsername();
+
+    DefaultUserManager(UserRepository userRepository) {
+        this.userRepository = userRepository;
     }
 
-    @Override
-    public UserModel getUserByUsername() {
+   
+    public UserModel getLoggedUser() {
        
-        return userRepository.FindByUsername(getLoggedUsername());
+        return userRepository.findByName(SecurityContextHolder.getContext().getAuthentication().getName()).getFirst();
+    }
+
+    public Integer getLoggedUserid() {
+       
+        return userRepository.findByName(SecurityContextHolder.getContext().getAuthentication().getName()).getFirst().getId();
     }
 
 

@@ -32,14 +32,20 @@ public class EnumDefinitions {
         }
     }
 
-    public static class EstadoCoverter extends EnumConverter<EstadoType, String> {
+    public static class EstadoCoverter extends EnumConverter<StateType, String> {
         public EstadoCoverter() {
-            super(EstadoType.class);
+            super(StateType.class);
         }
     }
-    public static class MesFiscalConverter extends EnumConverter<MesFiscalType, String> {
+    public static class MesFiscalConverter extends EnumConverter<MesFiscalType, Integer> {
         public MesFiscalConverter() {
             super(MesFiscalType.class);
+        }
+    }
+    public static class ActiveTypeConverter extends EnumConverter<ActiveType, String> {
+
+        public ActiveTypeConverter() {
+            super(ActiveType.class);
         }
     }
 }

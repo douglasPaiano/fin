@@ -9,26 +9,36 @@
 </head>
 
 <body>
+    
+    <div th:insert="~{topMenu :: copy}" th:with="user=${loggedUser}"></div>
 
     <div class="register">
-        <form th:action="@{GastoFixo/Cadastrar}" th:object="${fixedExpensesNew}" method="post">
-
+        <form th:action="${fixedExpensesNew.id != null} ? @{/GastoFixo/Atualizar} : @{/GastoFixo/Cadastrar}" th:object="${fixedExpensesNew}" method="post">
+            <input type="hidden" th:field="*{id}">
             <input name="local" type="text" th:field="*{local}" placeholder="Local">
-            <select th:field="*{tipoGasto}">
-                <option th:each="tipoGasto : ${tipoGastoEnum}" th:value="${tipoGasto}" th:text="${tipoGasto}"></option>
+            <select th:field="*{expenseType}"> 
+                <option th:each="ep : ${tipoGastoEnum}" th:value="${ep}" th:text="${ep}"></option>
             </select>
-            <input name="valor" type="number" th:field="*{valor}" placeholder="Valor">
-            <button type="submit">Salvar</button>
+            <input name="valor" type="number" th:field="*{value}" placeholder="Valor">
+            <button type="submit" th:text="${fixedExpensesNew.id == null ? 'Salvar' : 'Atualizar'}"></button>
         </form>
     </div>
 
     <table>
+        <thead>
+            <td>Ativo</td>
+            <td>Local</td>
+            <td>Tipo</td>
+            <td>Valor</td>
+            <td>função</td>
+        </thead>
         <tbody>
             <tr th:each="fe : ${fixedExpenses}">
-                <td th:text="${fe.estado}"></td>
+                <td th:text="${fe.stateType}"></td>
                 <td th:text="${fe.local}"></td>
-                <td th:text="${fe.tipoGasto}"></td>
-                <td th:text="${fe.valor}"></td>
+                <td th:text="${fe.expenseType}"></td>
+                <td th:text="${fe.value}"></td>
+                <td><a th:href="@{/GastoFixo/Deletar/{id}(id=${fe.id})}">apagar</a><a th:href="@{/GastoFixo/Editar/{id}(id=${fe.id})}">editar</a></td>
             </tr>
         </tbody>
     </table>

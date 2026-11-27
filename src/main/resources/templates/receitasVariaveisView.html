@@ -17,11 +17,11 @@
             <button type="button">Buscar</button>
         </section>
         <section class="section_lista_receitas_variaveis" id="">
-            <tr th:each="rs : ${receitasVariaveis}" class="teste">
-                <th th:text="${rs.idUsuario.nome}">teste</th>
-                <th th:text="${rs.valor}">teste</th>
-                <th th:text="${rs.descricao}">teste</th>
-                <th th:text="${rs.dataEntrada}">teste</th>
+            <tr th:each="rs : ${variableIncome}" class="teste">
+                <th th:text="${rs.user.name}">teste</th>
+                <th th:text="${rs.value}">teste</th>
+                <th th:text="${rs.description}">teste</th>
+                <th th:text="${rs.registrationDate}">teste</th>
             </tr>
         </section>
         
